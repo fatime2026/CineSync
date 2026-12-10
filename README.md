@@ -32,5 +32,11 @@ select seats, and make reservations.
 
 ## Current Progress
 
+## Current Progress
+
 - Initial project structure created
-- Microservices architecture planned
+- Booking Service implemented with Express.js
+- GET /health and GET /movies endpoints
+- API Gateway implemented
+- API Gateway routing to Booking Service
+- API communication tested with Postman
