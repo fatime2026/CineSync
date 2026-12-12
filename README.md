@@ -30,7 +30,6 @@ select seats, and make reservations.
 - REST APIs
 - JWT Authentication
 
-## Current Progress
 
 ## Current Progress
 
@@ -40,3 +39,8 @@ select seats, and make reservations.
 - API Gateway implemented
 - API Gateway routing to Booking Service
 - API communication tested with Postman
+- Service Registry implemented using HashiCorp Consul
+- Automatic Booking Service registration in Consul
+- Dynamic service discovery through API Gateway
+- Service health checks
+- API Gateway and Consul integration tested with Postman
