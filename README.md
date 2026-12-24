@@ -7,11 +7,9 @@ Final Project - Distributed Systems 2026/2027
 
 ## Project Overview
 
-CineSync is a cinema ticket booking application
-based on Microservices Architecture.
+CineSync is a cinema ticket booking application based on Microservices Architecture.
 
-The system will allow users to browse movies,
-select seats, and make reservations.
+The system allows users to browse movies and make seat reservations while preventing double booking through database-level concurrency control.
 
 ## Planned Architecture
 
@@ -25,22 +23,73 @@ select seats, and make reservations.
 
 - Node.js and Express.js
 - PostgreSQL
-- RabbitMQ
+- HashiCorp Consul
 - Docker
 - REST APIs
-- JWT Authentication
 
+### Planned Technologies
+
+- RabbitMQ
+- JWT Authentication
 
 ## Current Progress
 
-- Initial project structure created
+### Booking Service
 - Booking Service implemented with Express.js
-- GET /health and GET /movies endpoints
-- API Gateway implemented
-- API Gateway routing to Booking Service
+- GET /health endpoint
+- GET /movies endpoint retrieving movies from PostgreSQL
+- POST /bookings endpoint for seat reservations
+- Database integration using node-postgres (pg)
+- Environment configuration using dotenv
+
+### API Gateway
+- API Gateway implemented using Express.js
+- API routing to Booking Service
 - API communication tested with Postman
+
+### Service Registry
 - Service Registry implemented using HashiCorp Consul
-- Automatic Booking Service registration in Consul
+- Automatic Booking Service registration
 - Dynamic service discovery through API Gateway
 - Service health checks
-- API Gateway and Consul integration tested with Postman
+- Integration tested successfully
+
+### PostgreSQL Database
+- PostgreSQL 17 running in Docker
+- Persistent Docker volume for database storage
+- Database schema created with five tables:
+  - movies
+  - halls
+  - seats
+  - showtimes
+  - bookings
+- Sample movie, hall, seat, and showtime data inserted
+
+### Concurrency Control
+- Double booking prevention using PostgreSQL unique partial index
+- HTTP 409 Conflict returned for duplicate seat reservations
+- Concurrent booking test implemented using Promise.all()
+- Verified that only one of two simultaneous requests can successfully reserve the same seat
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /health | Check Booking Service status |
+| GET | /movies | Retrieve movies from PostgreSQL |
+| POST | /bookings | Create a seat reservation |
+
+Booking Service runs locally on port 3002.
+
+API Gateway runs locally on port 3000 and forwards requests through `/api`.
+
+## Next Steps
+
+- Implement APIs for showtimes and available seats
+- Implement booking cancellation
+- Develop Authentication Service with JWT
+- Implement Notification Service and RabbitMQ messaging
+- Add scheduled reminders before movie start times
+- Containerize application services with Docker
+- Prepare cloud deployment
+- Complete documentation and integration testing
