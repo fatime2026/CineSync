@@ -41,6 +41,9 @@ The system allows users to browse movies and make seat reservations while preven
 - POST /bookings endpoint for seat reservations
 - Database integration using node-postgres (pg)
 - Environment configuration using dotenv
+- GET /showtimes endpoint for movie schedules
+- GET /showtimes/:id/seats endpoint for seat availability
+- PATCH /bookings/:id/cancel endpoint for booking cancellation
 
 ### API Gateway
 - API Gateway implemented using Express.js
